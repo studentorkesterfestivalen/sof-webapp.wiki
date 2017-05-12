@@ -20,8 +20,13 @@ The store frontpage presents two pieces of information
 ### Rebate information
 The top of the store frontpage consist of rebate information for the logged in user.
 
-If the user is a member of LinTek she will be presented by a text describing that the rebate will be added at check out.
+If the user is a member of LinTek she will be presented with a text describing that the rebate will be added at check out.
 
-If the user is a funkis she will be presented by their remaining funkis rebate.
+If the user is a funkis she will be presented with their remaining funkis rebate.
 
 **FIXME:** Festival volunteer workers (Flamman, KK, Baljan, etc) with a given rebate does not see any indicator for their rebate.
+
+This feature is using already existing information in the `user` model which is accessed from `current_user`.
+
+### Products
+The rest of the store frontpage consist of the available products. The products are fetched from the database endpoint `/api/v1/shopping_product` with the parameter `limit_items=true`.
